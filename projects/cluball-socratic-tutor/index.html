@@ -41,7 +41,43 @@
     .tutor-example li:first-child { background: #3b3159; margin-left: 1.1rem; }
     .tutor-example strong { color: #ddd0ff; display: block; font-size: .68rem; margin-bottom: .15rem; }
     .tutor-example p { color: #f7f3ff; font-size: .85rem; line-height: 1.55; margin: 0; }
-    #platform-pipeline, #tutor-pipeline { scroll-margin-top: 5rem; }
+    .tutor-workspace {
+      display: grid;
+      align-items: center;
+      gap: clamp(1.25rem, 4vw, 3rem);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .tutor-workspace .rag-section-heading { margin-bottom: 0; }
+    .tutor-workspace figure { margin: 0; }
+    .tutor-workspace-image {
+      aspect-ratio: 660 / 370;
+      background: #f3f4f9;
+      border: 1px solid var(--pf-line);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(52, 39, 101, .1);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Frame the mission panel within the original preview capture. */
+    .tutor-workspace-image img {
+      display: block;
+      height: auto;
+      left: -40.91%;
+      max-width: none;
+      position: absolute;
+      top: -28.38%;
+      width: 181.82%;
+    }
+
+    .tutor-workspace figcaption { color: var(--pf-muted); font-size: .8rem; line-height: 1.55; margin-top: .65rem; }
+
+    @media (max-width: 767px) {
+      .tutor-workspace { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    #student-workspace, #platform-pipeline, #tutor-pipeline { scroll-margin-top: 5rem; }
 
     .flow-figure {
       background: var(--pf-surface);
@@ -163,6 +199,21 @@
           <li><strong>Tutor</strong><p>The midpoint is 12 and the target is 17. What does the sorted order tell you about every value to the left of 12?</p></li>
           <li><strong>Student</strong><p>They’re all at most 12, so none of them can be 17.</p></li>
         </ol>
+      </figure>
+    </section>
+
+    <section class="rag-section tutor-workspace" id="student-workspace" aria-labelledby="workspace-heading">
+      <div class="rag-section-heading">
+        <h2 id="workspace-heading">What students see</h2>
+        <p>Each guided mission sets a goal and tracks what the student has demonstrated in conversation. In this example, the student has identified the evidence. The tutor can now ask them to explain how it should change the team’s plan.</p>
+      </div>
+      <figure>
+        <div class="tutor-workspace-image">
+          <img src="/assets/img/cluball-mission-progress.jpg" width="1200" height="1161"
+            alt="Preview of a ClubALL mission titled Respond to new evidence. The progress panel shows one of three objectives demonstrated, with two still open."
+            decoding="async">
+        </div>
+        <figcaption>ClubALL student workspace preview with sample mission data.</figcaption>
       </figure>
     </section>
 
