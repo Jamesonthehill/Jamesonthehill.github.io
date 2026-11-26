@@ -41,6 +41,48 @@
     .tutor-example li:first-child { background: #3b3159; margin-left: 1.1rem; }
     .tutor-example strong { color: #ddd0ff; display: block; font-size: .68rem; margin-bottom: .15rem; }
     .tutor-example p { color: #f7f3ff; font-size: .85rem; line-height: 1.55; margin: 0; }
+    .tutor-walkthrough {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tutor-walkthrough > li {
+      background: var(--pf-surface);
+      border: 1px solid var(--pf-line);
+      border-radius: 18px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .tutor-walkthrough img {
+      aspect-ratio: 3 / 2;
+      display: block;
+      height: auto;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .tutor-walkthrough-copy { padding: 1.15rem; }
+    .tutor-walkthrough-step {
+      color: var(--pf-accent);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      margin: 0 0 .35rem;
+      text-transform: uppercase;
+    }
+
+    .tutor-walkthrough h3 { color: var(--pf-ink); font-size: 1.1rem; font-weight: 700; margin: 0 0 .65rem; }
+    .tutor-walkthrough-copy > p:last-child { color: var(--pf-muted); font-size: .85rem; line-height: 1.65; margin: 0; }
+
+    @media (max-width: 767px) {
+      .tutor-walkthrough { grid-template-columns: minmax(0, 1fr); }
+    }
+
     .tutor-workspace {
       display: grid;
       align-items: center;
@@ -77,7 +119,7 @@
       .tutor-workspace { grid-template-columns: minmax(0, 1fr); }
     }
 
-    #student-workspace, #platform-pipeline, #tutor-pipeline { scroll-margin-top: 5rem; }
+    #lesson-walkthrough, #student-workspace, #platform-pipeline, #tutor-pipeline { scroll-margin-top: 5rem; }
 
     .flow-figure {
       background: var(--pf-surface);
@@ -187,19 +229,52 @@
         <h1 id="project-title">ClubALL Socratic Questioning Tutor</h1>
         <p class="rag-lede">I develop a course-grounded AI tutor that asks students to explain their reasoning, then uses their responses to choose the next question, hint, or concept check.</p>
         <div class="rag-actions">
-          <a class="rag-button primary" href="#tutor-pipeline">How the tutor works</a>
+          <a class="rag-button primary" href="#lesson-walkthrough">Follow a sample mission</a>
           <a class="rag-button secondary" href="#platform-pipeline">Platform pipeline</a>
           <a class="rag-button secondary" href="/projects/6_project/">Try the public demo <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="tutor-example">
-        <figcaption>Example exchange about binary search</figcaption>
+        <figcaption>Example exchange from a Scrum mission</figcaption>
         <ol role="list">
-          <li><strong>Student</strong><p>We can discard the left half because it has fewer elements.</p></li>
-          <li><strong>Tutor</strong><p>The midpoint is 12 and the target is 17. What does the sorted order tell you about every value to the left of 12?</p></li>
-          <li><strong>Student</strong><p>They’re all at most 12, so none of them can be 17.</p></li>
+          <li><strong>Student</strong><p>We should stick to the original plan.</p></li>
+          <li><strong>Tutor</strong><p>Testers stopped at the verification step. What does that tell you about where the signup flow needs work?</p></li>
+          <li><strong>Student</strong><p>They couldn’t finish signup, so we should look at the verification step first.</p></li>
         </ol>
       </figure>
+    </section>
+
+    <section class="rag-section" id="lesson-walkthrough" aria-labelledby="walkthrough-heading">
+      <div class="rag-section-heading">
+        <h2 id="walkthrough-heading">A Scrum mission, start to finish</h2>
+        <p>In this sample exercise, a team wants mobile users to complete signup. A usability test shows where people get stuck. The assignment asks students to explain how that evidence should change the team’s plan.</p>
+      </div>
+      <ol class="tutor-walkthrough" role="list">
+        <li>
+          <img src="/assets/img/cluball-walkthrough-setup.webp" width="960" height="640" alt="Illustration of an instructor pairing course readings with a learning objective." loading="lazy" decoding="async">
+          <div class="tutor-walkthrough-copy">
+            <p class="tutor-walkthrough-step">Step 1 · Instructor</p>
+            <h3>Set up the mission</h3>
+            <p>The instructor selects a Scrum reading and sets three objectives. Students identify what went wrong in testing, connect the feedback to the Sprint Goal, and justify what the team should do next.</p>
+          </div>
+        </li>
+        <li>
+          <img src="/assets/img/cluball-walkthrough-dialogue.webp" width="960" height="640" alt="Illustration of a student thinking through a tutor’s follow-up question." loading="lazy" decoding="async">
+          <div class="tutor-walkthrough-copy">
+            <p class="tutor-walkthrough-step">Step 2 · Student and tutor</p>
+            <h3>Reason through the evidence</h3>
+            <p>When the student suggests sticking with the plan, the tutor asks what it means that testers stopped at verification. The student identifies the bottleneck and explains why it deserves attention.</p>
+          </div>
+        </li>
+        <li>
+          <img src="/assets/img/cluball-walkthrough-progress.webp" width="960" height="640" alt="Illustration of a learner reviewing a checklist with one objective complete and two still open." loading="lazy" decoding="async">
+          <div class="tutor-walkthrough-copy">
+            <p class="tutor-walkthrough-step">Step 3 · Tutor and student</p>
+            <h3>Build toward the next objective</h3>
+            <p>The tutor records the first objective and asks how fixing verification would support the Sprint Goal. Once the student demonstrates all three objectives, they can summarize their reasoning and receive final feedback.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="rag-section tutor-workspace" id="student-workspace" aria-labelledby="workspace-heading">
