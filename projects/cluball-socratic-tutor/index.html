@@ -41,7 +41,75 @@
     .tutor-example li:first-child { background: #3b3159; margin-left: 1.1rem; }
     .tutor-example strong { color: #ddd0ff; display: block; font-size: .68rem; margin-bottom: .15rem; }
     .tutor-example p { color: #f7f3ff; font-size: .85rem; line-height: 1.55; margin: 0; }
-    #tutor-pipeline { scroll-margin-top: 5rem; }
+    #platform-pipeline, #tutor-pipeline { scroll-margin-top: 5rem; }
+
+    .flow-figure {
+      background: var(--pf-surface);
+      border: 1px solid var(--pf-line);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(52, 39, 101, .07);
+      margin: 0;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .flow-figure figcaption { color: var(--pf-ink); font-size: .9rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .flow-chain, .flow-branches { display: grid; gap: 1.4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .flow-branches { gap: .75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .flow-node {
+      background: var(--pf-surface-soft);
+      border: 1px solid var(--pf-line);
+      border-radius: 14px;
+      min-width: 0;
+      padding: .95rem;
+      position: relative;
+    }
+
+    .flow-node h3, .flow-node h4 { color: var(--pf-ink); font-size: .95rem; font-weight: 700; margin: 0 0 .35rem; }
+    .flow-node p { color: var(--pf-muted); font-size: .8rem; line-height: 1.6; margin: 0; }
+    .flow-node-accent { background: var(--pf-accent-soft); border-color: var(--pf-accent); }
+    .flow-node-accent h3, .flow-node-accent h4 { color: var(--pf-accent); }
+    .flow-node-branch { border-style: dashed; }
+    .flow-connector {
+      color: var(--pf-accent);
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: .45rem 0;
+      text-align: center;
+    }
+
+    .flow-chain > .flow-node + .flow-node > .flow-arrow {
+      color: var(--pf-accent);
+      font-weight: 700;
+      left: -.75rem;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .flow-arrow::before { content: "→"; }
+    .flow-caption, .flow-loop { color: var(--pf-muted); font-size: .8rem; line-height: 1.65; margin: .85rem 0 0; }
+    .flow-loop { border-left: 3px solid var(--pf-accent); padding-left: .85rem; }
+    .flow-decision { display: grid; gap: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    @media (max-width: 992px) {
+      .flow-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 767px) {
+      .flow-chain, .flow-decision { grid-template-columns: minmax(0, 1fr); }
+      .flow-chain > .flow-node + .flow-node > .flow-arrow {
+        left: 50%;
+        top: -.75rem;
+      }
+
+      .flow-arrow::before { content: "↓"; }
+    }
+
+    @media (max-width: 430px) {
+      .flow-branches { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body class="fixed-top-nav">
@@ -84,6 +152,7 @@
         <p class="rag-lede">I develop a course-grounded AI tutor that asks students to explain their reasoning, then uses their responses to choose the next question, hint, or concept check.</p>
         <div class="rag-actions">
           <a class="rag-button primary" href="#tutor-pipeline">How the tutor works</a>
+          <a class="rag-button secondary" href="#platform-pipeline">Platform pipeline</a>
           <a class="rag-button secondary" href="/projects/6_project/">Try the public demo <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -97,36 +166,114 @@
       </figure>
     </section>
 
-    <section class="rag-section" aria-labelledby="platform-heading">
+    <section class="rag-section" id="platform-pipeline" aria-labelledby="platform-heading">
       <div class="rag-section-heading">
-        <h2 id="platform-heading">Why ClubALL exists</h2>
-        <p>When a chatbot gives students a solution immediately, instructors learn little about how the students reasoned through it. ClubALL gives instructors a shared workspace to build activities around course materials and learning objectives, then publish them to students through Canvas. Socratic Chat is one activity alongside Reflections, Self Directed Learning, and Debate.</p>
+        <h2 id="platform-heading">From Canvas to a completed activity</h2>
+        <p>ClubALL gives instructors a way to design AI-supported activities around their course materials and see how students worked through them. A shared course workspace handles access and publishing, and each assignment opens the learning tool the instructor selected.</p>
       </div>
+
+      <figure class="flow-figure">
+        <figcaption>ClubALL platform pipeline</figcaption>
+        <div class="flow-chain">
+          <div class="flow-node">
+            <h3>Open the course</h3>
+            <p>Canvas launches the workspace through LTI. The platform gateway resolves the user and course and checks membership and role.</p>
+          </div>
+          <div class="flow-node">
+            <span class="flow-arrow" aria-hidden="true"></span>
+            <h3>Prepare the activity</h3>
+            <p>Instructors upload or select course materials. The shared index stores text chunks and embeddings in PostgreSQL with pgvector. Assignment Copilot can propose editable settings.</p>
+          </div>
+          <div class="flow-node">
+            <span class="flow-arrow" aria-hidden="true"></span>
+            <h3>Review and publish</h3>
+            <p>The instructor reviews the activity, chooses recipients, and publishes it. Socratic Chat freezes the selected chunks, and Self Directed Learning saves its prepared lesson and evidence.</p>
+          </div>
+        </div>
+        <span class="flow-connector" aria-hidden="true">↓</span>
+        <div class="flow-node">
+          <h3>Route the student’s attempt</h3>
+          <p>The gateway checks access and opens the selected tool in the shared student workspace.</p>
+        </div>
+        <span class="flow-connector" aria-hidden="true">↓</span>
+        <div class="flow-branches" aria-label="Publishable learning activities">
+          <div class="flow-node flow-node-accent">
+            <h4><a href="#tutor-pipeline">Socratic Chat</a></h4>
+            <p>Grounded questions, hints, and guided missions.</p>
+          </div>
+          <div class="flow-node">
+            <h4>Reflections</h4>
+            <p>Topic-based reflection or a milestone response with similarity feedback.</p>
+          </div>
+          <div class="flow-node">
+            <h4>Self Directed Learning</h4>
+            <p>Prepared lessons with diagnostic questions, practice, and reflection.</p>
+          </div>
+          <div class="flow-node">
+            <h4>Debate</h4>
+            <p>Scenario-based argument practice followed by a final reflection.</p>
+          </div>
+        </div>
+        <span class="flow-connector" aria-hidden="true">↓</span>
+        <div class="flow-node">
+          <h3>Save progress and surface completion</h3>
+          <p>Students can resume saved work. Each activity determines when its attempt is complete, and instructors can review submissions and completion in the assignment workspace.</p>
+        </div>
+        <p class="flow-caption">In the reference deployment, the gateway calls separate services for Socratic Chat, Reflections, and Self Directed Learning. Debate runs in the gateway. AIducate is available as a draft activity and has no student publishing path.</p>
+      </figure>
     </section>
 
     <section class="rag-section" id="tutor-pipeline" aria-labelledby="pipeline-heading">
       <div class="rag-section-heading">
-        <h2 id="pipeline-heading">How the tutor chooses its next question</h2>
-        <p>Instructors choose the source documents and review the learning objectives before publishing. Each published assignment keeps a snapshot of its source passages, so later edits to course materials don’t change the evidence available to that assignment.</p>
+        <h2 id="pipeline-heading">How Socratic Chat chooses its next move</h2>
+        <p>When a student opens an assignment, the tutor starts with the instructor’s prompt or the first guided scenario. Each turn uses the saved conversation, the active mission, and the assignment’s frozen course passages.</p>
       </div>
-      <div class="rag-pipeline">
-        <article class="rag-stage">
-          <b aria-hidden="true">1</b><h3>Understand the turn</h3>
-          <p>Identify the target concept and whether the student is offering an explanation, requesting a hint, or asking for clarification.</p>
-        </article>
-        <article class="rag-stage">
-          <b aria-hidden="true">2</b><h3>Retrieve course evidence</h3>
-          <p>Combine semantic search with PostgreSQL full-text search to find relevant passages from the published assignment.</p>
-        </article>
-        <article class="rag-stage">
-          <b aria-hidden="true">3</b><h3>Assess the reasoning</h3>
-          <p>Evaluate substantive answers against the retrieved evidence and track what the learner has demonstrated for each concept.</p>
-        </article>
-        <article class="rag-stage">
-          <b aria-hidden="true">4</b><h3>Choose and check a response</h3>
-          <p>Use the conversation and concept progress to select a follow-up, a hint, or an application check. Validate the reply before returning it.</p>
-        </article>
-      </div>
+
+      <figure class="flow-figure">
+        <figcaption>Socratic questioning pipeline for a published assignment</figcaption>
+        <div class="flow-chain">
+          <div class="flow-node">
+            <h3>Interpret the student’s turn</h3>
+            <p>Classify the intent, target concept, and requested action. Pauses, course information, and requests for clarification can take a direct response path.</p>
+          </div>
+          <div class="flow-node">
+            <span class="flow-arrow" aria-hidden="true"></span>
+            <h3>Retrieve course evidence</h3>
+            <p>Resolve course terms and combine semantic and full-text search over the published passages. When evidence is insufficient, ask for a supported topic or clarification.</p>
+          </div>
+          <div class="flow-node">
+            <span class="flow-arrow" aria-hidden="true"></span>
+            <h3>Assess substantive answers</h3>
+            <p>Compare the student’s explanation with course evidence. Track supported ideas and misconceptions. For guided missions with objectives, record evidence from the student’s own words.</p>
+          </div>
+        </div>
+        <span class="flow-connector" aria-hidden="true">↓</span>
+        <div class="flow-node flow-node-accent">
+          <h3>Choose the next teaching action</h3>
+          <p>Use the available evidence, current mission, and prior turns to decide whether to keep teaching, check application, or offer to advance.</p>
+        </div>
+        <span class="flow-connector" aria-hidden="true">↓</span>
+        <div class="flow-decision" aria-label="Possible teaching actions">
+          <div class="flow-node flow-node-branch">
+            <h4>More reasoning needed</h4>
+            <p>Generate and validate a grounded follow-up, hint, or brief explanation. Target the idea the student still needs to demonstrate.</p>
+          </div>
+          <div class="flow-node flow-node-branch">
+            <h4>Application check is due</h4>
+            <p>When configured and eligible, present a short concept check and record the student’s answer.</p>
+          </div>
+          <div class="flow-node flow-node-branch">
+            <h4>Guided mission is ready</h4>
+            <p>Once the objectives or readiness criteria are met, offer the next mission or a summary. The student chooses when to continue.</p>
+          </div>
+        </div>
+        <span class="flow-connector" aria-hidden="true">↓</span>
+        <div class="flow-node">
+          <h3>Save the turn and wait for the student</h3>
+          <p>Save the reply, its sources when available, and the updated progress. When the student finishes the discussion, they write a summary and receive final feedback before submitting.</p>
+        </div>
+        <p class="flow-loop"><span aria-hidden="true">↺ </span><strong>Next student turn:</strong> Load the saved state and return to interpretation.</p>
+      </figure>
     </section>
 
     <section class="rag-section" aria-labelledby="work-heading">
